@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Image Detector — Forensic Analysis Tool</title>
+  <meta name="description" content="State-of-the-art AI image detection using ELA, FFT frequency analysis, noise pattern forensics, metadata analysis, and neural networks. Runs entirely in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Animated background grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ─── HEADER ─────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="13" stroke="url(#lg1)" stroke-width="2"/>
+          <circle cx="14" cy="14" r="6" fill="url(#lg1)" opacity=".3"/>
+          <circle cx="14" cy="14" r="3" fill="url(#lg1)"/>
+          <line x1="14" y1="1" x2="14" y2="5" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="23" x2="14" y2="27" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="1" y1="14" x2="5" y2="14" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="23" y1="14" x2="27" y2="14" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#7b2fff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>TruthLens</span>
+      </a>
+      <div class="header-badges">
+        <span class="badge badge-version">v3.0</span>
+        <span class="badge badge-privacy">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M5 0L0 2v4c0 3.3 2.1 5.7 5 6.3C7.9 11.7 10 9.3 10 6V2L5 0z"/></svg>
+          100% Private
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── UPLOAD SECTION ────────────────────────────────────────── -->
+  <section id="section-upload" class="page-section active">
+    <div class="hero">
+      <div class="hero-eyebrow">Forensic Image Analysis</div>
+      <h1 class="hero-title">Is it Real or <span class="gradient-text">AI-Generated?</span></h1>
+      <p class="hero-subtitle">
+        Multi-layer detection engine combining pixel forensics, metadata analysis,
+        frequency domain analysis, and on-device neural networks — all running
+        <strong>entirely in your browser</strong>. Zero uploads. Zero tracking.
+      </p>
+      <div class="tech-pills">
+        <span class="pill">ELA Forensics</span>
+        <span class="pill">FFT Spectrum</span>
+        <span class="pill">Noise Patterns</span>
+        <span class="pill">EXIF &amp; C2PA</span>
+        <span class="pill">Color Statistics</span>
+        <span class="pill">Neural Network</span>
+      </div>
+    </div>
+
+    <div class="upload-card" id="drop-zone">
+      <div class="upload-inner" id="upload-inner">
+        <div class="upload-icon-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+            <circle cx="16" cy="20" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 32l10-10 8 8 6-6 16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 4v12m-6-6l6-6 6 6" stroke="url(#upl)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="upl" x1="26" y1="4" x2="38" y2="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#7b2fff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="upload-title">Drop your image here</h2>
+        <p class="upload-hint">JPG · PNG · WEBP · GIF · BMP up to 50 MB</p>
+        <label class="btn-primary upload-btn" for="file-input">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"/></svg>
+          Choose File
+        </label>
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <p class="upload-or">or paste a URL</p>
+        <div class="url-row">
+          <input class="url-input" id="url-input" type="url" placeholder="https://example.com/image.jpg" />
+          <button class="btn-secondary" id="url-btn">Analyze</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-it-works">
+      <h2 class="section-label">Detection Methods</h2>
+      <div class="methods-grid">
+        <div class="method-card">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+          </div>
+          <h3>ELA Forensics</h3>
+          <p>Error Level Analysis detects JPEG compression inconsistencies. AI images show unnaturally uniform compression artifacts.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h2m16 0h2M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <h3>FFT Spectrum</h3>
+          <p>Fourier analysis exposes GAN upsampling artifacts — periodic grid patterns invisible to the naked eye that appear in AI outputs.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          </div>
+          <h3>Noise Patterns</h3>
+          <p>Camera sensor noise follows predictable statistical distributions. AI generators produce noise with different, detectable signatures.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+          </div>
+          <h3>EXIF &amp; C2PA</h3>
+          <p>Metadata forensics extracts camera signatures, software fields, and Content Credentials (C2PA) from embedded image data.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Color Statistics</h3>
+          <p>Analyzes RGB histograms, color distribution, inter-channel correlations, and chromatic aberration patterns unique to real lenses.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+          </div>
+          <h3>Neural Network</h3>
+          <p>CLIP-based zero-shot classification and a fine-tuned ViT model run on-device via WebAssembly, with no data leaving your browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ANALYSIS SECTION ──────────────────────────────────────── -->
+  <section id="section-analysis" class="page-section">
+    <div class="analysis-layout">
+      <div class="analysis-preview-panel">
+        <div class="preview-card">
+          <canvas id="preview-canvas"></canvas>
+          <div class="preview-info" id="preview-info"></div>
+        </div>
+      </div>
+      <div class="analysis-steps-panel">
+        <h2 class="analyzing-title">
+          <span class="analyzing-dot"></span>
+          Analyzing image...
+        </h2>
+        <div class="steps-list" id="steps-list">
+          <!-- Injected by JS -->
+        </div>
+        <div class="analysis-note">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0a7 7 0 1 0 0 14A7 7 0 0 0 7 0zm.75 10.5h-1.5v-4h1.5v4zm0-5.5h-1.5V3.5h1.5V5z"/></svg>
+          All analysis runs locally in your browser. Your image is never uploaded.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESULTS SECTION ───────────────────────────────────────── -->
+  <section id="section-results" class="page-section">
+
+    <!-- Verdict banner -->
+    <div class="verdict-banner" id="verdict-banner">
+      <div class="verdict-inner">
+        <div class="gauge-wrap">
+          <canvas id="gauge-canvas" width="220" height="220"></canvas>
+          <div class="gauge-center">
+            <div class="gauge-pct" id="gauge-pct">0%</div>
+            <div class="gauge-label">AI Probability</div>
+          </div>
+        </div>
+        <div class="verdict-detail">
+          <div class="verdict-chip" id="verdict-chip">Analyzing</div>
+          <p class="verdict-summary" id="verdict-summary"></p>
+          <div class="signal-grid" id="signal-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="tab-btn" data-tab="ela" role="tab">ELA</button>
+        <button class="tab-btn" data-tab="frequency" role="tab">Frequency</button>
+        <button class="tab-btn" data-tab="noise" role="tab">Noise</button>
+        <button class="tab-btn" data-tab="color" role="tab">Color</button>
+        <button class="tab-btn" data-tab="metadata" role="tab">Metadata</button>
+        <button class="tab-btn" data-tab="model" role="tab">Neural Net</button>
+      </nav>
+
+      <!-- Overview tab -->
+      <div class="tab-panel active" id="tab-overview" role="tabpanel">
+        <div class="overview-grid" id="overview-grid"></div>
+      </div>
+
+      <!-- ELA tab -->
+      <div class="tab-panel" id="tab-ela" role="tabpanel">
+        <div class="viz-split">
+          <div class="viz-pane">
+            <div class="viz-label">Original</div>
+            <canvas id="ela-original-canvas" class="viz-canvas"></canvas>
+          </div>
+          <div class="viz-pane">
+            <div class="viz-label">ELA Heatmap <span class="viz-label-sub">(amplified ×10)</span></div>
+            <canvas id="ela-result-canvas" class="viz-canvas"></canvas>
+          </div>
+        </div>
+        <div class="analysis-card" id="ela-explanation"></div>
+      </div>
+
+      <!-- Frequency tab -->
+      <div class="tab-panel" id="tab-frequency" role="tabpanel">
+        <div class="viz-split">
+          <div class="viz-pane">
+            <div class="viz-label">Original (Grayscale)</div>
+            <canvas id="fft-original-canvas" class="viz-canvas"></canvas>
+          </div>
+          <div class="viz-pane">
+            <div class="viz-label">Power Spectrum (log scale)</div>
+            <canvas id="fft-result-canvas" class="viz-canvas"></canvas>
+          </div>
+        </div>
+        <canvas id="fft-profile-canvas" class="profile-canvas"></canvas>
+        <div class="analysis-card" id="fft-explanation"></div>
+      </div>
+
+      <!-- Noise tab -->
+      <div class="tab-panel" id="tab-noise" role="tabpanel">
+        <div class="viz-split">
+          <div class="viz-pane">
+            <div class="viz-label">Original</div>
+            <canvas id="noise-original-canvas" class="viz-canvas"></canvas>
+          </div>
+          <div class="viz-pane">
+            <div class="viz-label">Noise Residual (amplified)</div>
+            <canvas id="noise-result-canvas" class="viz-canvas"></canvas>
+          </div>
+        </div>
+        <div class="analysis-card" id="noise-explanation"></div>
+      </div>
+
+      <!-- Color tab -->
+      <div class="tab-panel" id="tab-color" role="tabpanel">
+        <canvas id="color-histogram-canvas" class="histogram-canvas"></canvas>
+        <div class="analysis-card" id="color-explanation"></div>
+      </div>
+
+      <!-- Metadata tab -->
+      <div class="tab-panel" id="tab-metadata" role="tabpanel">
+        <div id="metadata-content"></div>
+      </div>
+
+      <!-- Model tab -->
+      <div class="tab-panel" id="tab-model" role="tabpanel">
+        <div id="model-content"></div>
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div class="action-bar">
+      <button class="btn-secondary" id="new-analysis-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z"/><path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z"/></svg>
+        Analyze Another
+      </button>
+      <button class="btn-primary" id="download-report-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+        Download Report
+      </button>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>
+      Open-source forensic analysis &bull; Runs entirely in your browser &bull; No data ever leaves your device
+      &bull; <a href="https://github.com" target="_blank" rel="noopener">View on GitHub</a>
+    </p>
+  </footer>
+
+  <!-- COI Service Worker: enables SharedArrayBuffer (WASM threading) on GitHub Pages -->
+  <script src="https://cdn.jsdelivr.net/npm/coi-serviceworker@0.1.9/coi-serviceworker.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
